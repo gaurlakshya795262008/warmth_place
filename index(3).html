@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>A little warmth, just for you</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F6DCE5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23F6DCE5%27/%3E%3Cpath d=%27M50 78C18 54 22 28 38 28c8 0 12 6 12 10 0-4 4-10 12-10 16 0 20 26-12 50z%27 fill=%27%23EAB6C8%27/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Caveat:wght@500&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#FFF9F3;--blush:#F6DCE5;--rose:#EAB6C8;--lav:#E8E2F5;--brown:#735C58;--cream:#F3EADF;--ink:#4a3a37;--warm:0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font:17px/1.6 Quicksand,system-ui,sans-serif;color:var(--ink);background:var(--ivory);overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 20% 0,var(--blush),transparent 55%),radial-gradient(circle at 90% 100%,var(--lav),transparent 55%),var(--ivory);transition:filter 1.5s}
+body.warm::before{filter:sepia(.35) saturate(1.4)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;margin:.2em 0 .4em;color:var(--brown)}
+h1{font-size:clamp(30px,9vw,42px)}h2{font-size:clamp(24px,7vw,30px)}
+p{margin:.5em 0}
+.v{display:none;min-height:100%;padding:calc(env(safe-area-inset-top) + 18px) 20px calc(env(safe-area-inset-bottom) + 28px);max-width:520px;margin:0 auto}
+.v.on{display:block;animation:in .6s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.c{text-align:center}.mid{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:90vh;text-align:center}
+.btn{font:600 17px Quicksand,sans-serif;min-height:52px;padding:12px 26px;border:0;border-radius:30px;background:var(--brown);color:#fff;box-shadow:0 8px 22px #735c5833;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.soft{background:#fff;color:var(--brown);box-shadow:0 4px 14px #735c5822}
+.back{background:none;border:0;color:var(--brown);font:600 16px Quicksand;min-height:44px;padding:0 6px;cursor:pointer;margin-bottom:6px}
+.card{background:#fff;border-radius:26px;padding:22px;box-shadow:0 10px 30px #735c5818;margin:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{border:0;text-align:center;background:#fff;border-radius:26px 26px 26px 8px;padding:16px 10px;box-shadow:0 10px 26px #735c5820;font:600 15px/1.3 Quicksand;color:var(--brown);min-height:140px;cursor:pointer;transition:transform .2s}
+.tile:active{transform:scale(.95) rotate(-1deg)}.tile:nth-child(even){border-radius:26px 26px 8px 26px}
+.tile svg{width:62px;height:62px;display:block;margin:0 auto 8px}
+.tile.wide{grid-column:span 2;min-height:64px;background:var(--lav)}
+.msg{font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.65;white-space:pre-line}
+.sub{color:#8a736f}.small{font-size:14px}
+.fade{animation:in .7s both}
+.flip{perspective:900px;height:150px;cursor:pointer;border:0;background:none;padding:0}
+.flip>div{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.flip.f>div{transform:rotateY(180deg)}
+.flip i,.flip b{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;padding:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-style:normal;box-shadow:0 8px 22px #735c5822}
+.flip i{background:linear-gradient(135deg,var(--blush),var(--lav));font:600 18px Fraunces,serif;color:var(--brown)}
+.flip b{background:#fff;transform:rotateY(180deg);font:400 14px/1.45 Fraunces,serif;color:var(--ink);overflow:auto}
+.arena{position:relative;height:340px;border-radius:26px;background:#ffffffb0;overflow:hidden;touch-action:manipulation;box-shadow:inset 0 0 0 2px var(--blush)}
+.heart{position:absolute;width:48px;height:48px;border:0;background:none;padding:0;animation:pop .3s both}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.scene{position:relative;height:300px;border-radius:26px;overflow:hidden;background:linear-gradient(#E8E2F5,#F3EADF 60%,#cfe0c8 60%)}
+.bush{position:absolute;width:74px;height:60px;border:0;border-radius:50% 50% 30% 30%;background:#a9c49e;box-shadow:inset -6px -6px 0 #8fb083;cursor:pointer}
+.env{position:relative;height:120px;border:0;border-radius:14px;background:var(--cream);box-shadow:0 8px 20px #735c5820;cursor:pointer;padding:0;width:100%;overflow:hidden;font:600 15px Fraunces,serif;color:var(--brown)}
+.env::before{content:"";position:absolute;left:0;right:0;top:0;height:62px;background:var(--rose);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s}
+.env.o::before{transform:rotateX(180deg);opacity:.5}
+.env span{position:absolute;left:0;right:0;bottom:12px;padding:0 10px}
+.hs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:6px 20px 16px;scrollbar-width:none}
+.hs .card{flex:0 0 78%;scroll-snap-align:center;margin:0;min-height:190px}
+.hs small{color:#a08a85}
+[contenteditable]:focus{outline:2px dashed var(--rose);outline-offset:4px}
+.paper{background:linear-gradient(#fffdf8,#f7ecdc);border-radius:6px;padding:26px 22px;box-shadow:0 18px 40px #735c5830;font:500 22px/1.55 Caveat,cursive;white-space:pre-line;color:#5b4743}
+.bar{display:flex;gap:3px;align-items:center;height:54px;margin:14px 0}
+.bar i{flex:1;background:var(--rose);border-radius:3px;height:30%;transition:height .3s}
+.play .bar i{animation:wv .9s ease-in-out infinite alternate}
+@keyframes wv{to{height:100%}}
+.prog{height:6px;border-radius:3px;background:var(--lav);overflow:hidden}.prog b{display:block;height:100%;width:0;background:var(--brown)}
+.breath{width:150px;height:150px;border-radius:50%;background:radial-gradient(var(--blush),var(--lav));margin:30px auto;animation:br 8s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.5)}}
+.petal{position:fixed;top:-20px;pointer-events:none;animation:fall 3s linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.bloom{width:130px;height:130px;margin:10px auto}
+.bloom .p{transform-origin:50px 50px;animation:bl 2s ease-out both}
+@keyframes bl{from{transform:rotate(var(--r)) scale(0)}to{transform:rotate(var(--r)) scale(1)}}
+.float{position:fixed;pointer-events:none;opacity:.5;z-index:-1;animation:fl 9s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translateY(-24px) rotate(14deg)}}
+:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.eye{transform-box:fill-box;transform-origin:center;animation:bk 4s infinite}
+@keyframes bk{93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes bn{50%{transform:translateY(-8px) rotate(-2deg)}}
+.bn{animation:bn 2.6s ease-in-out infinite}
+.tile{animation:bn 4.5s ease-in-out infinite}.tile:nth-child(2n){animation-delay:-1.5s}.tile:nth-child(3n){animation-delay:-3s}
+.tp{position:fixed;pointer-events:none;z-index:99;color:var(--rose);animation:tpu 1s ease-out forwards}
+@keyframes tpu{to{transform:translateY(-46px) scale(1.4);opacity:0}}
+.btn{background:linear-gradient(135deg,#c98fa4,var(--brown))}
+.card,.paper{border:2px solid #fff}
+h1::after,h2::after{content:" ✿";color:var(--rose);font-size:.7em}
+.mus{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:12px;z-index:50;width:44px;height:44px;border:0;border-radius:50%;background:#ffffffcc;color:var(--brown);font-size:20px;box-shadow:0 4px 14px #735c5826;cursor:pointer}
+.mus.on{animation:bn 2s ease-in-out infinite}.mus[hidden]{display:none}
+</style></head><body>
+<svg class="float" style="left:6%;top:70%" width="46" height="46" viewBox="0 0 100 100"><use href="#fl"/></svg>
+<svg class="float" style="right:6%;top:18%;animation-delay:-3s" width="36" height="36" viewBox="0 0 100 100"><use href="#fl"/></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+<g id="fl"><g fill="#EAB6C8"><ellipse cx="50" cy="26" rx="14" ry="22"/><ellipse cx="50" cy="26" rx="14" ry="22" transform="rotate(72 50 50)"/><ellipse cx="50" cy="26" rx="14" ry="22" transform="rotate(144 50 50)"/><ellipse cx="50" cy="26" rx="14" ry="22" transform="rotate(216 50 50)"/><ellipse cx="50" cy="26" rx="14" ry="22" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="10" fill="#F3C969"/></g>
+<g id="ht"><path d="M50 86C10 56 14 22 36 22c10 0 14 8 14 12 0-4 4-12 14-12 22 0 26 34-14 64z" fill="#EAB6C8"/></g>
+<g id="bear"><circle cx="30" cy="28" r="12" fill="#b8917f"/><circle cx="70" cy="28" r="12" fill="#b8917f"/><circle cx="30" cy="28" r="6" fill="#EAB6C8"/><circle cx="70" cy="28" r="6" fill="#EAB6C8"/><circle cx="50" cy="45" r="26" fill="#c9a28f"/><ellipse cx="50" cy="52" rx="10" ry="8" fill="#f3e2d3"/><circle class="eye" cx="41" cy="40" r="3.4" fill="#4a3a37"/><circle class="eye" cx="59" cy="40" r="3.4" fill="#4a3a37"/><circle cx="42" cy="39" r="1.1" fill="#fff"/><circle cx="60" cy="39" r="1.1" fill="#fff"/><path d="M46 55q4 4 8 0" stroke="#4a3a37" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M50 21 40 14v13zM50 21l10-7v13z" fill="#EAB6C8"/><circle cx="50" cy="21" r="3.2" fill="#F6DCE5"/><ellipse cx="50" cy="50" rx="3" ry="2" fill="#4a3a37"/><circle cx="35" cy="50" r="4" fill="#EAB6C8" opacity=".7"/><circle cx="65" cy="50" r="4" fill="#EAB6C8" opacity=".7"/></g>
+</defs></svg>
+
+<button class="mus" id="mus" aria-label="Music on/off" hidden>♪</button>
+<audio id="bg" loop preload="auto"></audio>
+<!-- INTRO -->
+<section class="v on" id="intro"><div class="mid">
+<svg class="bn" width="170" height="170" viewBox="0 0 100 100"><use href="#bear"/><path d="M20 98c0-26 60-26 60 0z" fill="#E8E2F5"/><g transform="translate(62 62) scale(.3)"><use href="#fl"/></g></svg>
+<h1>Heyyy, Aap! ♡</h1>
+<p class="msg">Ek minute idhar aaiye...
+Aapke liye kuch chhota sa banaya hai.</p>
+<p class="sub">No tasks. No expectations.<br>Just a little warmth.</p><br>
+<button class="btn" data-go="home">Okay, dikhao! ♡</button></div></section>
+
+<!-- HOME -->
+<section class="v" id="home">
+<h1>Welcome, meri Shaitaan ♡</h1>
+<p class="sub">Aaj ka din jaisa bhi ho, aapke liye yahan thodi si softness reserved hai.</p>
+<div class="grid" id="homegrid" style="margin-top:18px"></div></section>
+
+<!-- HUG -->
+<section class="v" id="hug"><button class="back" data-go="home">‹ Wapas</button><div class="c">
+<svg id="teddy" class="bn" width="240" height="260" viewBox="0 0 100 110"><path id="blank" d="M18 70c0-14 64-14 64 0v36H18z" fill="#E8E2F5" style="transition:transform .8s;transform-origin:50px 106px;transform:scaleY(.2)"/>
+<g id="armL" style="transform-origin:34px 72px;transition:transform .8s;transform:rotate(25deg)"><ellipse cx="26" cy="78" rx="8" ry="16" fill="#b8917f"/></g>
+<g id="armR" style="transform-origin:66px 72px;transition:transform .8s;transform:rotate(-25deg)"><ellipse cx="74" cy="78" rx="8" ry="16" fill="#b8917f"/></g>
+<ellipse cx="50" cy="82" rx="20" ry="22" fill="#c9a28f"/><use href="#bear" y="-6"/></svg>
+<h2 id="hugT">Thoda sa rest kar lijiye, Aap.</h2>
+<div id="hugM" class="msg fade" hidden>Agar abhi paas hota toh ek warm hug zaroor deta.
+
+Filhaal is digital wale se kaam chala lijiye, mera pyaara baccha. ♡</div><br>
+<button class="btn" id="hugB">Send me a warm hug</button></div></section>
+
+<!-- SMILE -->
+<section class="v" id="smile"><button class="back" data-go="home">‹ Wapas</button><h2>Make me smile</h2>
+<div class="grid" id="smgrid"></div><div class="card c msg" id="smout" aria-live="polite">Kuch bhi tap kijiye. Koi pressure nahi. ♡</div></section>
+
+<!-- SWEET -->
+<section class="v" id="sweet"><button class="back" data-go="home">‹ Wapas</button><h2>Tell me something sweet</h2><p class="sub small">Card ko tap kijiye.</p><div class="grid" id="swgrid"></div></section>
+
+<!-- PLAY -->
+<section class="v" id="play"><button class="back" data-go="home">‹ Wapas</button><h2>A little distraction</h2>
+<div class="grid"><button class="tile" data-g="g1">Catch the hearts</button><button class="tile" data-g="g2">Find the flower</button><button class="tile wide" data-g="g3">Pick your little surprise</button></div>
+<div id="game" style="margin-top:18px"></div></section>
+
+<!-- REST -->
+<section class="v" id="rest"><button class="back" data-go="home">‹ Wapas</button><div class="c" id="restBox" style="padding-top:10vh"></div></section>
+
+<!-- THINGS -->
+<section class="v" id="things"><button class="back" data-go="home">‹ Wapas</button><h2>The little things I appreciate</h2><p class="sub small">Swipe kijiye →</p><div class="hs" id="hs"></div></section>
+
+<!-- ENVELOPES -->
+<section class="v" id="env"><button class="back" data-go="home">‹ Wapas</button><h2>Open whenever you need me</h2><div class="grid" id="envgrid"></div><div class="card msg c" id="envout" hidden></div></section>
+
+<!-- VOICE -->
+<section class="v" id="voice"><button class="back" data-go="home">‹ Wapas</button><h2>Ek chhota sa voice note</h2>
+<div class="card c" id="vp"><div class="bar" id="bars"></div><div class="prog"><b id="pg"></b></div>
+<p class="small sub"><span id="tc">0:00</span> / <span id="td">0:00</span></p>
+<button class="btn" id="pb" aria-label="Play">▶ Play</button> <button class="btn soft" id="rp">Replay</button>
+<p class="small sub" id="verr" hidden>Voice note abhi aa raha hai... jaldi hi yahan milega. ♡</p></div>
+<audio id="au" preload="metadata"></audio></section>
+
+<!-- LETTER -->
+<section class="v" id="letter"><button class="back" data-go="home">‹ Wapas</button><div class="c">
+<h2>Ek chhoti si baat, Aapke liye ♡</h2>
+<button class="btn" id="lopen">Open the letter</button></div>
+<div id="lbox" hidden><div class="paper" id="ltxt" style="animation:in 1s both"></div><div class="c"><br><button class="btn" data-go="end">Aage ›</button></div></div></section>
+
+<!-- END -->
+<section class="v" id="end"><div class="mid">
+<h2>Bas, itna hi tha aaj ka surprise.</h2>
+<p class="msg">Ab jaaiye, thoda sa smile kijiye.
+Aur apna khayal rakhiye, Aap.</p>
+<svg class="bloom" viewBox="0 0 100 100" id="bl"></svg>
+<p class="sub">Made with care, just for you. ♡</p>
+<button class="btn soft" data-go="home">Wapas jaaiye</button></div></section>
+
+<script>
+/* ============ EDIT YOUR CONTENT HERE ============ */
+const C={
+smile:{
+ compliment:["Aapki hasi ke saamne mera bad mood bhi haar maan leta hai.","Aap itni cute ho ki duniya ko kabhi-kabhi jealous hona padta hai.","Aapki baatein sunke lagta hai din achha ban gaya."],
+ animal:[["🦦","Yeh otter bhi aapki tarah hai: cute, aur kabhi-kabhi kaafi shararati."],["🐧","Penguin ne kaha: 'Aaj aap thodi extra special lag rahi ho.'"],["🐹","Hamster report: aapka mood off hua toh bhi cheeks cute hi rahenge."]],
+ shaitaan:["Alert: Shaitaan detected in the area.\nLocation: aapke chehre pe wali smirk.","Alert: Shararat level 87%.\nKripya door se admire kijiye."],
+ positive:["Aaj ka din jaisa bhi ho, aap usse zyada strong ho.","Chhoti-chhoti cheezein bhi count hoti hain. Aaj ka rest bhi.","Aap jaldi nahi, apni speed se chaliye."],
+ gussa:["Official observation:\nAapka cute sa gussa bhi kabhi-kabhi kaafi adorable hota hai.","Breaking news:\nAaj bhi duniya ki sabse pyaari Shaitaan apni harkaton se baaz nahi aayi."],
+ cert:"Certificate of Excellence\n\nYeh pramaanit kiya jaata hai ki\nmeri Shaitaan\nko 'Sabse Cute Gussa' ka\nawaard diya jaata hai.\n\nSigned: Ek Fan"},
+sweet:[["Your Smile","Aapki smile mere din ko halka kar deti hai. Sach mein."],["Your Little Habits","Aapki chhoti-chhoti aadatein bahut apni si lagti hain."],["Your Mischievous Side","Aapki shararatein hi toh baat ko interesting banati hain."],["Your Kindness","Aap bina dikhaye bhi dusron ka khayal rakhti ho."],["Your Presence","Aapke saath baat karna sukoon jaisa lagta hai."],["Something I Never Say","Shukriya, bas aap jaisi ho waisi hone ke liye."]],
+things:[["Her nickname","[Add her nickname]"],["A funny habit","[Add a funny habit]"],["Something she often says","[Add her catchphrase]"],["A memory we share","[Add a real memory]"],["Something I admire","[Add what you admire]"],["An inside joke","[Add your inside joke]"]],
+envelopes:[["Open when you need a smile","Oye meri Shaitaan,\nthoda sa smile kar lijiye.\nWaise aapki hasi kaafi achhi hai,\nisko unnecessarily chhupaya mat kijiye."],["Open when you feel a little low","Mera pyaara baccha,\naaj sab kuch perfect hona zaroori nahi.\nAap aaram se apna time lijiye.\nKoi pressure nahi. ♡"],["Open when you miss talking to me","Achha ji, toh kisi ko meri yaad aa rahi hai?\nHehe. Kabhi bhi message kar sakte ho.\nMain aapse baat karna enjoy karta hoon."],["Open when you cannot sleep","Bas phone side mein rakhiye,\nthoda relax kijiye aur peacefully rest kijiye.\nKal ek naya din hai."]],
+letter:`Mera Baccha,
+
+Pata hai, aapse baat karne ke baad bhi mujhe roz aapki yaad aati hai. Baat khatam hoti hai, aur miss karna shuru. Hehe.
+
+Aapka woh chhota sa "Hnji" aur "Okji" bolna... itna simple hai, par sunke mera din achha ho jaata hai.
+
+Aur sach bolun? Mujhe aapke nakhre uthana bahut achha lagta hai. Aap nakhre karo, main khushi-khushi uthaunga.
+
+Waise bhi, aap meri daughter ho na? Mera pyaara baccha, meri pyaari doll. Yeh hamari apni si joke hai. :)
+
+Aap bas jaisi ho, waisi hi rehna. Mood off ho, thak jao, ya chup rehne ka mann ho, sab bilkul theek hai. Koi reply dena zaroori nahi, yeh bas isliye ki aapko pata ho, koi hai jo aapko daily yaad karta hai.
+
+Apna khayal rakhna, thoda rest karna, aur thoda sa smile bhi.
+
+With lots of care,
+Someone who misses you every single day. ♡`,
+comfort:["Ek glass paani, ek soft blanket, aur thodi si music. Bas.","Aaj ke liye itna kaafi hai ki aap yahan ho.","Favourite cheez dekhiye, aur bina guilt ke rest kijiye."],
+joke:["Aapki shararatein WiFi jaisi hain: dikhti nahi, par connection strong rehta hai.","Aap smile karo, duniya ka battery 100% ho jaata hai."],
+surprise:["Ek virtual flower aapke liye 🌸","Compliment: aap bahut achhi ho.","Joke: Neend ne kaha, 'Aaj jaldi aa jaungi.' Jhooth bola."]
+};
+/* >>> BACKGROUND SONG: yahan apni mp3 ka naam likhiye (file index.html ke saath, same folder mein rakhiye) <<< */
+C.songSrc="song.mp3";
+C.voiceSrc="voice.mp3"; /* put voice.mp3 next to this file, or paste a data: URI here */
+/* =============================================== */
+const $=s=>document.querySelector(s),pick=a=>a[Math.floor(Math.random()*a.length)];
+const IC={hug:'<use href="#bear"/>',smile:'<use href="#fl"/>',sweet:'<use href="#ht"/>',play:'<circle cx="50" cy="50" r="30" fill="#E8E2F5"/><use href="#ht" transform="scale(.5) translate(50 50)"/>',rest:'<circle cx="50" cy="50" r="32" fill="#F6DCE5"/><path d="M30 55q20 20 40 0" stroke="#735C58" stroke-width="4" fill="none"/>'};
+const cards=[["hug","I Need A Hug"],["smile","Make Me Smile"],["sweet","Tell Me Something Sweet"],["play","A Little Distraction"],["rest","Just Let Me Be"]];
+$('#homegrid').innerHTML=cards.map(([k,t])=>`<button class="tile" data-go="${k}"><svg viewBox="0 0 100 100">${IC[k]}</svg>${t}</button>`).join('')+
+`<button class="tile wide" data-go="letter" style="background:var(--blush)">Ek chhoti si baat ♡</button>`;
+/* router */
+const inits={};
+function show(id,push){document.querySelectorAll('.v').forEach(v=>v.classList.toggle('on',v.id===id));scrollTo(0,0);document.body.classList.remove('warm');if(push)history.pushState({id},'','#'+id);if(inits[id])inits[id]();stopAll()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go,true)});
+addEventListener('popstate',e=>show((e.state&&e.state.id)||'intro'));
+history.replaceState({id:'intro'},'','#intro');
+let timers=[];function stopAll(){timers.forEach(clearInterval);timers=[];const a=$('#au');if(a&&!$('#voice').classList.contains('on')){a.pause();$('#vp').classList.remove('play');$('#pb').textContent='▶ Play'}}
+function petals(n=18){for(let i=0;i<n;i++){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 100 100');s.setAttribute('width',20+Math.random()*16);s.setAttribute('class','petal');s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*1.2+'s';s.innerHTML='<use href="#ht"/>';document.body.appendChild(s);setTimeout(()=>s.remove(),4500)}}
+/* hug */
+function hugReset(){$('#armL').style.transform='rotate(25deg)';$('#armR').style.transform='rotate(-25deg)';$('#blank').style.transform='scaleY(.2)';$('#hugM').hidden=true;$('#hugT').hidden=false;$('#hugB').textContent='Send me a warm hug';document.body.classList.remove('warm')}
+inits.hug=hugReset;
+$('#hugB').onclick=()=>{if($('#hugM').hidden){$('#armL').style.transform='rotate(-35deg)';$('#armR').style.transform='rotate(35deg)';$('#blank').style.transform='scaleY(1)';document.body.classList.add('warm');petals(10);$('#hugT').hidden=true;$('#hugM').hidden=false;$('#hugB').textContent='Replay ♡'}else{hugReset();setTimeout(()=>$('#hugB').click(),300)}};
+/* smile */
+const sm=[["Silly compliment",()=>pick(C.smile.compliment)],["Cute animal",()=>{const a=pick(C.smile.animal);return a[0]+"\n"+a[1]}],["Shaitaan detected",()=>pick(C.smile.shaitaan)],["Tiny flower",()=>{petals(6);return"Ek flower aapke liye.\nPaani dene ki zaroorat nahi. 🌷"}],["Official certificate",()=>C.smile.cert],["Positive thought",()=>pick(C.smile.positive)],["Little surprise",()=>{petals(24);return"Surprise! ✨\nKuch nahi, bas aap smile karo."}],["Cute gussa report",()=>pick(C.smile.gussa)]];
+$('#smgrid').innerHTML=sm.map((s,i)=>`<button class="tile" data-i="${i}" style="min-height:76px">${s[0]}</button>`).join('');
+$('#smgrid').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const o=$('#smout');o.classList.remove('fade');void o.offsetWidth;o.textContent=sm[b.dataset.i][1]();o.classList.add('fade')};
+/* sweet */
+$('#swgrid').innerHTML=C.sweet.map(([t,m])=>`<button class="flip"><div><i>${t}</i><b>${m}</b></div></button>`).join('');
+$('#swgrid').onclick=e=>{const f=e.target.closest('.flip');if(f)f.classList.toggle('f')};
+/* games */
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>games[b.dataset.g]());
+const G=$('#game');
+const games={
+g1(){stopAll();G.innerHTML='<p class="c sub">Time: <b id="t">15</b> &nbsp; Hearts: <b id="s">0</b></p><div class="arena" id="ar"></div>';let s=0,t=15;const ar=$('#ar');
+ const sp=()=>{const h=document.createElement('button');h.className='heart';h.setAttribute('aria-label','heart');h.innerHTML='<svg viewBox="0 0 100 100"><use href="#ht"/></svg>';h.style.left=Math.random()*(ar.clientWidth-50)+'px';h.style.top=Math.random()*(ar.clientHeight-50)+'px';h.onclick=()=>{s++;$('#s').textContent=s;h.remove()};ar.appendChild(h);setTimeout(()=>h.remove(),1400)};
+ sp();const a=setInterval(sp,550),b=setInterval(()=>{t--;$('#t').textContent=t;if(t<=0){clearInterval(a);clearInterval(b);const r=s>=15?"Heart collector ban gayi aap!":s>=8?"Kaafi achha! Shaitaan ki speed.":"Hearts khud hi bhaag gaye. Cute.";G.innerHTML=`<div class="card c msg">Score: ${s}\n${r}\nReward: ek virtual flower 🌸</div><div class="c"><button class="btn" onclick="games.g1()">Phir se</button></div>`;petals(14)}},1000);timers.push(a,b)},
+g2(){const w=Math.floor(Math.random()*5);G.innerHTML='<p class="c sub">Ek flower chhupa hai. Dhundhiye.</p><div class="scene" id="sc"></div>';const sc=$('#sc');
+ [[10,150],[120,120],[210,170],[40,220],[170,230]].forEach(([x,y],i)=>{const b=document.createElement('button');b.className='bush';b.style.left=x+'px';b.style.top=y+'px';b.setAttribute('aria-label','bush');b.onclick=()=>{if(i===w){G.innerHTML='<div class="card c msg"><svg width="80" viewBox="0 0 100 100"><use href="#fl"/></svg>\nMil gaya! Aap hamesha cheezein dhundh hi leti ho. ♡</div><div class="c"><button class="btn" onclick="games.g2()">Phir se</button></div>';petals(12)}else{b.style.opacity=.3;b.disabled=true}};sc.appendChild(b)})},
+g3(){G.innerHTML='<p class="c sub">Ek card chuniye.</p><div class="grid" style="grid-template-columns:repeat(3,1fr)" id="g3"></div><div id="g3r"></div>';const s=C.surprise.slice().sort(()=>Math.random()-.5);
+ $('#g3').innerHTML=s.map((x,i)=>`<button class="flip" data-i="${i}" style="height:130px"><div><i>?</i><b>${x}</b></div></button>`).join('');
+ $('#g3').onclick=e=>{const f=e.target.closest('.flip');if(f){f.classList.add('f');petals(8)}}}};
+/* rest */
+function restHome(){document.body.classList.remove('warm');$('#restBox').innerHTML=`<h2>Har waqt energetic rehna zaroori nahi hai.</h2><p class="msg">Sometimes, doing absolutely nothing is also perfectly okay.</p><br><div style="display:grid;gap:12px"><button class="btn soft" data-r="q">I want some quiet.</button><button class="btn soft" data-r="c">I want something comforting.</button><button class="btn soft" data-r="s">I just want to smile.</button><button class="btn soft" data-go="home" style="background:transparent;box-shadow:none">Calm exit ›</button></div>`}
+inits.rest=restHome;
+$('#restBox').onclick=e=>{const r=e.target.closest('[data-r]');if(!r)return;const k=r.dataset.r;let body;
+ if(k=='q')body='<div class="breath" aria-hidden="true"></div><p class="msg">Saans andar... aur bahar.\nKuch karna nahi hai.</p>';
+ if(k=='c'){document.body.classList.add('warm');body=`<p class="msg">${pick(C.comfort)}</p>`}
+ if(k=='s')body=`<p class="msg">${pick(C.joke)}</p>`;
+ $('#restBox').innerHTML=body+'<br><button class="btn soft" onclick="restHome()">‹ Wapas</button> <button class="btn soft" data-go="home">Exit</button>'};
+/* things */
+$('#hs').innerHTML=C.things.map(([t,m])=>`<div class="card"><small>${t}</small><p class="msg" contenteditable="false">${m}</p></div>`).join('');
+/* envelopes */
+$('#envgrid').innerHTML=C.envelopes.map(([t],i)=>`<button class="env" data-e="${i}"><span>${t}</span></button>`).join('');
+$('#envgrid').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;document.querySelectorAll('.env').forEach(x=>x.classList.remove('o'));b.classList.add('o');const o=$('#envout');o.hidden=false;o.textContent=C.envelopes[b.dataset.e][1];o.classList.remove('fade');void o.offsetWidth;o.classList.add('fade');o.scrollIntoView({behavior:'smooth',block:'center'})};
+/* voice */
+const au=$('#au'),fm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+$('#bars').innerHTML=Array.from({length:32},(_,i)=>`<i style="height:${20+Math.abs(Math.sin(i*1.3))*70}%;animation-delay:${(i%7)*.1}s"></i>`).join('');
+au.src=C.voiceSrc;au.onloadedmetadata=()=>$('#td').textContent=fm(au.duration);
+au.onerror=()=>$('#verr').hidden=false;
+au.ontimeupdate=()=>{$('#pg').style.width=(au.currentTime/au.duration*100||0)+'%';$('#tc').textContent=fm(au.currentTime)};
+au.onended=()=>{$('#vp').classList.remove('play');$('#pb').textContent='▶ Play'};
+$('#pb').onclick=()=>{if(au.paused){bg.pause();au.play().then(()=>{$('#vp').classList.add('play');$('#pb').textContent='❚❚ Pause'}).catch(()=>$('#verr').hidden=false)}else{au.pause();$('#vp').classList.remove('play');$('#pb').textContent='▶ Play'}};
+$('#rp').onclick=()=>{au.currentTime=0;$('#pb').click();if(!au.paused)return;$('#pb').click()};
+/* letter */
+$('#ltxt').textContent=C.letter;
+inits.letter=()=>{$('#lbox').hidden=true;$('#lopen').parentElement.hidden=false};
+$('#lopen').onclick=()=>{$('#lopen').parentElement.hidden=true;$('#lbox').hidden=false;petals(8)};
+/* end */
+inits.end=()=>{$('#bl').innerHTML='<g>'+[0,72,144,216,288].map(r=>`<ellipse class="p" style="--r:${r}deg" cx="50" cy="28" rx="13" ry="22" fill="#EAB6C8"/>`).join('')+'<circle cx="50" cy="50" r="10" fill="#F3C969"/></g>'};
+/* start */
+/* background song: starts on her first tap (browsers need one), loops while she is here */
+const bg=$('#bg'),mb=$('#mus');let muted=false,started=false;bg.src=C.songSrc;bg.volume=.55;
+function sync(){mb.textContent=bg.paused||muted?'♪̸':'♪';mb.classList.toggle('on',!bg.paused&&!muted)}
+function startSong(){if(started||muted)return;bg.play().then(()=>{started=true;mb.hidden=false;sync()}).catch(()=>{})}
+['click','touchend'].forEach(t=>addEventListener(t,startSong,{passive:true}));
+bg.onerror=()=>{mb.hidden=true};bg.onplay=bg.onpause=sync;
+mb.onclick=e=>{e.stopPropagation();if(bg.paused){muted=false;bg.play()}else{muted=true;bg.pause()}sync()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)bg.pause();else if(started&&!muted)bg.play().catch(()=>{})});
+const h=location.hash.slice(1);if(h&&document.getElementById(h)&&h!=='intro')show(h);
+/* tiny hearts wherever she taps */
+addEventListener('pointerdown',e=>{for(let i=0;i<3;i++){const d=document.createElement('div');d.className='tp';d.textContent=pick(['♡','✦','·','♡']);d.style.left=e.clientX+(Math.random()*30-15)+'px';d.style.top=e.clientY+(Math.random()*16-8)+'px';d.style.fontSize=12+Math.random()*12+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}});
+/* add to home screen without extra files */
+try{const m=document.createElement('link');m.rel='manifest';m.href=URL.createObjectURL(new Blob([JSON.stringify({name:'A little warmth, just for you',short_name:'Warmth',start_url:location.href.split('#')[0],display:'standalone',background_color:'#FFF9F3',theme_color:'#F6DCE5'})],{type:'application/manifest+json'}));document.head.appendChild(m)}catch(x){}
+</script></body></html>
